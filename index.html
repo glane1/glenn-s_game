@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock-Paper-Scissors Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="stats-header">
+      <span id="totalWinsDisplay">Total Arena Wins: 0</span>
+    </div>
+
+    <div class="header">
+      <h1>Arena</h1>
+      <div class="header-controls">
+        <button id="soundToggle" class="icon-btn" aria-pressed="false" title="Toggle sound">🔊</button>
+        <span id="currentUser" class="user-badge">Guest</span>
+        <button id="authBtn" class="auth-toggle" onclick="openAuth()" aria-label="Sign in">🔐</button>
+        <button id="adminBtn" class="admin-toggle" onclick="openAdmin()" aria-label="Admin portal" style="display:none">⚙️</button>
+        <button id="helpBtn" class="help-toggle" onclick="openHelp()" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <div class="choices" role="group" aria-label="Choose rock, paper, or scissors">
+      <button class="choice-btn" data-choice="rock" onclick="playGame('rock')" aria-label="Rock" title="R or 1">👊</button>
+      <button class="choice-btn" data-choice="paper" onclick="playGame('paper')" aria-label="Paper" title="P or 2">🖐</button>
+      <button class="choice-btn" data-choice="scissors" onclick="playGame('scissors')" aria-label="Scissors" title="S or 3">✌️</button>
+    </div>
+
+    <div id="playerDisplay" class="display-box">PLAYER: —</div>
+    <div id="computerDisplay" class="display-box">COMPUTER: —</div>
+    
+    <div id="resultDisplay" class="result" aria-live="polite" role="status"></div>
+    <div id="matchStatus" class="match-status"></div>
+
+    <div class="score-board">
+      <div class="score-card">
+        <span class="label">PLAYER</span>
+        <span id="playerScoreDisplay" class="score-num">0</span>
+      </div>
+      <div class="score-card">
+        <span class="label">AI</span>
+        <span id="computerScoreDisplay" class="score-num">0</span>
+      </div>
+    </div>
+
+    <div id="streakDisplay" class="streak-badge"></div>
+    <div class="actions-row">
+      <button id="resetBtn" class="reset-btn" onclick="resetGame()">REMATCH</button>
+      <button id="logoutBtn" class="reset-btn secondary" onclick="logoutUser()" style="display:none;">LOGOUT</button>
+    </div>
+
+    <div id="helpModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="modal-content" tabindex="0">
+        <h2 id="helpTitle">How to Play</h2>
+        <ul class="rules-list">
+          <li>👊 <strong>Rock</strong> beats Scissors</li>
+          <li>🖐 <strong>Paper</strong> beats Rock</li>
+          <li>✌️ <strong>Scissors</strong> beats Paper</li>
+        </ul>
+        <p>First to <strong>5 points</strong> wins the match!</p>
+        <button class="close-btn" onclick="closeHelp()">GOT IT!</button>
+      </div>
+    </div>
+
+    <div id="authModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle" data-trap-focus="true">
+      <div class="modal-content" tabindex="0">
+        <h2 id="authTitle">Sign in / Sign up</h2>
+        <form id="authForm" onsubmit="return false;">
+          <label for="usernameInput">Username</label>
+          <input id="usernameInput" type="text" required autocomplete="username" />
+          <label for="passwordInput">Password</label>
+          <input id="passwordInput" type="password" required autocomplete="current-password" />
+          <div class="auth-actions">
+            <button id="signInBtn" class="close-btn" type="button">Sign in</button>
+            <button id="signUpBtn" class="close-btn" type="button">Sign up</button>
+            <button class="close-btn" type="button" onclick="closeAuth()">Close</button>
+          </div>
+        </form>
+        <div id="authMessage" aria-live="polite" class="auth-message"></div>
+      </div>
+    </div>
+
+    <div id="adminModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" style="display:none;">
+      <div class="modal-content" tabindex="0">
+        <h2 id="adminTitle">Admin Portal</h2>
+        <div id="adminControls">
+          <h3>Users</h3>
+          <div id="userList"></div>
+          <h3>Match History</h3>
+          <div id="matchList"></div>
+        </div>
+        <button class="close-btn" onclick="closeAdmin()">Close</button>
+      </div>
+    </div>
+  </main>
+  <script src="firebase-config.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
